@@ -8,7 +8,7 @@ const sampleGuides = {
 
 ## Plan one day
 
-1. Pick a breakfast, lunch, and dinner from the sample plan.
+1. Pick a breakfast, lunch, and dinner from the [sample meal plan](/demo/meals).
 2. Check your pantry before adding ingredients to the shopping list.
 3. Prepare one ingredient ahead, such as a batch of quinoa.
 
@@ -21,7 +21,7 @@ Keep the meals that fit your schedule. Swap a recipe if it takes longer than you
 
 - Keep a glass or bottle nearby while you work.
 - Use regular moments like breakfast or lunch as reminders.
-- Check the Water tab to see how MealGenius presents a hydration target.`,
+- Open the **Water** tab on the [dashboard](/demo) to see how MealGenius presents a hydration target.`,
   macrotargets: `The Macros tab illustrates how MealGenius displays energy and macronutrients.
 
 ## Read the sample plan
@@ -30,19 +30,19 @@ Keep the meals that fit your schedule. Swap a recipe if it takes longer than you
 - **Carbohydrates:** compare the quinoa, granola, and sweet potato.
 - **Fat:** notice ingredients like tahini and olive oil.
 
-The numbers in the demo illustrate the interface and are not calculated for visitors.`,
+The numbers in the demo illustrate the interface. [View the sample meal plan](/demo/meals) to see the breakdown for each recipe.`,
   micronutrition: `The sample grocery cards group nutrients by ingredient so the list is easier to explore.
 
 ## Explore the grocery list
 
-Open the **Vegetables** tab, then expand the spinach card. Compare its tags with sweet potato and asparagus. The tags illustrate how the original product displays micronutrients alongside a recipe’s ingredients.`,
+[Open the grocery list](/demo/grocery-list), select **Vegetables**, and expand the spinach card. Compare its tags with sweet potato and asparagus. The tags illustrate how the original product displays micronutrients alongside a recipe’s ingredients.`,
   guthealth: `The sample day includes beans, whole grains, berries, and vegetables.
 
 ## See how the ingredients fit together
 
 - Add berries and granola to the breakfast yogurt bowl.
 - Pair quinoa and chickpeas with spinach at lunch.
-- Browse the grocery cards to find the ingredients grouped by aisle.`,
+- [Browse the grocery list](/demo/grocery-list) to find the ingredients grouped by aisle.`,
 } satisfies Record<(typeof nutritionGuides)[number]["id"], string>;
 
 export const dynamicParams = false;

@@ -9,7 +9,7 @@ const StepsNavigator = ({
   stepsCount,
 }: {
   title: string;
-  module: string;
+  module?: string;
   stepsCount: number;
 }) => {
   const { setCurrentStep, currentStep } = useOnboardingContext();
@@ -25,12 +25,13 @@ return (
   <div className="flex items-center justify-between px-6 font-bold">
     <button
       onClick={handleBack}
+      aria-label="Previous step"
       disabled={currentStep === 1}
       className="disabled:opacity-40"
     >
       <Icons.arrowLeft />
     </button>
-    {isPenultimateStep && module === "3/3" || isLastStep && module !== "3/3" ? (
+    {isPenultimateStep && module === "3/3" || isLastStep && module && module !== "3/3" ? (
       <div className="flex items-center gap-2 rounded-full border border-solid border-black bg-green-400/40 px-2.5 py-1.5">
         <Icons.check className="size-4" />
         <div className="text-center text-base font-bold leading-4 text-slate-800">

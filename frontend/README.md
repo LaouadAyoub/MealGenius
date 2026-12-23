@@ -16,7 +16,7 @@ pnpm dev
 
 Open `http://localhost:3000`. To check a production build locally, use `pnpm build` and `pnpm start`.
 
-Choose **Try the demo** on the landing page or open `http://localhost:3000/demo`. The dashboard, Nutrition Guides, recipes, and grocery list use fictional sample data and bundled assets, so they run with the backend offline. Browse grocery categories, expand ingredient cards, and check off items. Checkmarks are stored in the browser.
+Choose **Try the demo** on the landing page or open `http://localhost:3000/demo`. **Explore the questionnaire** previews six taste questions and leads to the same preset plan. The dashboard, Nutrition Guides, recipes, and grocery list use fictional sample data and bundled assets, so they run with the backend offline. Browse grocery categories, expand ingredient cards for per-meal quantities, and check off items. Checkmarks are stored in the browser.
 
 `NEXT_PUBLIC_API_URL` points to the ASP.NET Core API and defaults to `http://localhost:5139` in the example. Stripe settings are optional and should remain blank for portfolio development. Use only a test Stripe configuration for local payment work.
 

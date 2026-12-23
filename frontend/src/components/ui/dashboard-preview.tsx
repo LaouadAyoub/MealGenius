@@ -1,75 +1,26 @@
 import Image from "next/image";
+import Link from "next/link";
 
-const dashboardImages = [
-  {
-    src: "/dashboard-images/Grocery-list.png",
-    alt: "Nutrition tracking interface",
-    width: 600,
-    height: 400,
-  },
-  {
-    src: "/dashboard-images/Meal-Dash.png",
-    alt: "Nutrition tracking interface",
-    width: 600,
-    height: 400,
-  },
-  {
-    src: "/dashboard-images/Meals-list.png",
-    alt: "Nutrition tracking interface",
-    width: 600,
-    height: 400,
-  },
-  {
-    src: "/dashboard-images/Guides-preview.png",
-    alt: "Personalized meal planning dashboard",
-    width: 600,
-    height: 400,
-  },
-  {
-    src: "/dashboard-images/Health-benefits.png",
-    alt: "Nutrition tracking interface",
-    width: 600,
-    height: 400,
-  },
-  {
-    src: "/dashboard-images/Vitamins-preview.png",
-    alt: "Nutrition tracking interface",
-    width: 600,
-    height: 400,
-  },
-  {
-    src: "/dashboard-images/Tracks.png",
-    alt: "Nutrition tracking interface",
-    width: 600,
-    height: 400,
-  },
-
-
+const previews = [
+  { title: "Dashboard", href: "/demo", image: "/dashboard-images/Meal-Dash.png" },
+  { title: "Recipe", href: "/demo/meals/roasted-sweet-potato-bowl", image: "/dashboard-images/Health-benefits.png" },
+  { title: "Grocery list", href: "/demo/grocery-list", image: "/dashboard-images/Grocery-list.png" },
 ];
 
 export function DashboardPreview() {
   return (
-    <section className="w-full max-w-7xl px-4 py-3">
-      <h2 className="text-center text-2xl font-bold mb-8">
-        Check MealsGenius from inside
-      </h2>
-      <div className="grid grid-cols-2 gap-6 items-center">
-        {dashboardImages.map((image) => (
-          <div
-            key={image.src}
-            className="relative overflow-hidden rounded-2xl shadow-lg transition-transform hover:scale-[1.02]"
-          >
-            <Image
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              className="w-full h-auto object-cover"
-              quality={95}
-            />
-          </div>
+    <section className="w-full space-y-4 px-4 pb-4 sm:px-7">
+      <h2 className="font-plus-jakarta text-xl font-bold">Inside MealGenius</h2>
+      <ul className="grid gap-3 sm:grid-cols-3">
+        {previews.map(({ title, href, image }) => (
+          <li key={href}>
+            <Link href={href} className="block overflow-hidden rounded-2xl border border-black hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
+              <Image src={image} alt="" width={600} height={400} sizes="(max-width: 640px) 100vw, 240px" className="aspect-[3/2] w-full bg-[#FFF6F1] object-cover object-top" />
+              <span className="block border-t border-black px-3 py-2 text-sm font-bold">{title}</span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

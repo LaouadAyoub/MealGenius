@@ -23,13 +23,35 @@ const ingredientDetails: Record<string, { category: Category; nutrients: string[
   Tahini: { category: "Pantry", nutrients: ["Fat"], description: "This sesame paste forms the base of the lunch dressing. Stir it with lemon juice and thin it with water." },
   "olive oil": { category: "Pantry", nutrients: ["Monounsaturated Fats"], description: "A small amount of oil coats the vegetables and helps them brown in the oven." },
 };
-const groceries = sampleMeals.flatMap(meal => meal.ingredients.map(ingredient => ({
+const portions = sampleMeals.flatMap(meal => meal.ingredients.map(ingredient => ({
   ...ingredient,
   meal: meal.course,
   id: `${meal.id}:${ingredient.name}`,
-  details: ingredientDetails[ingredient.name],
 })));
-const knownIds = new Set(groceries.map(item => item.id));
+type Portion = (typeof portions)[number];
+const portionsByIngredient = new Map<string, [Portion, ...Portion[]]>();
+for (const portion of portions) {
+  const group = portionsByIngredient.get(portion.name);
+  if (group) group.push(portion);
+  else portionsByIngredient.set(portion.name, [portion]);
+}
+const groceries = Array.from(portionsByIngredient, ([name, uses]) => {
+  const weights = uses.map(use => /^(\d+(?:\.\d+)?) g$/.exec(use.quantity));
+  const quantity = uses.length > 1 && weights.every(weight => weight !== null)
+    ? `${weights.reduce((sum, weight) => sum + Number(weight?.[1]), 0)} g`
+    : uses.map(use => use.quantity).join(" + ");
+
+  const details = ingredientDetails[name];
+  return {
+    name,
+    uses,
+    quantity,
+    meals: [...new Set(uses.map(use => use.meal))].join(" + "),
+    details,
+    description: details?.description ?? uses[0].preparation ?? `Used in the sample ${uses[0].meal.toLowerCase()} recipe.`,
+  };
+});
+const knownIds = new Set(portions.map(item => item.id));
 const storageItemName = "mealgenius-demo-groceries";
 
 export default function GroceryChecklist() {
@@ -57,10 +79,12 @@ export default function GroceryChecklist() {
     }
   }
 
+  const checkedCount = groceries.filter(item => item.uses.every(use => checked.includes(use.id))).length;
+
   return (
     <>
       <div className="flex items-center justify-between gap-2">
-        <p role="status" className="text-sm font-semibold">{checked.length} of {groceries.length} checked</p>
+        <p role="status" className="text-sm font-semibold">{checkedCount} of {groceries.length} checked</p>
         <button
           type="button"
           disabled={checked.length === 0}
@@ -85,23 +109,29 @@ export default function GroceryChecklist() {
           <TabsContent key={category} value={category} className="space-y-3">
             {groceries.filter(item => (item.details?.category ?? "Pantry") === category).map(item => (
               <GroceryCard
-                key={item.id}
+                key={item.name}
                 name={item.name.charAt(0).toUpperCase() + item.name.slice(1)}
                 image={getDemoIngredientPhoto(item.name)}
                 nutrients={item.details?.nutrients ?? []}
-                description={item.details?.description ?? item.preparation ?? `Used in the sample ${item.meal.toLowerCase()} recipe.`}
+                description={item.description}
+                expandedDetails={item.uses.length > 1 && item.uses.map(use => (
+                  <span key={use.id} className="block">{use.meal} · {use.quantity}</span>
+                ))}
                 action={
                   <label className="flex cursor-pointer items-center gap-2 text-sm">
                     <input
                       type="checkbox"
-                      checked={checked.includes(item.id)}
-                      onChange={event => updateChecklist(event.target.checked
-                        ? [...checked, item.id]
-                        : checked.filter(id => id !== item.id))}
+                      checked={item.uses.every(use => checked.includes(use.id))}
+                      onChange={event => {
+                        const ids = item.uses.map(use => use.id);
+                        updateChecklist(event.target.checked
+                          ? [...new Set([...checked, ...ids])]
+                          : checked.filter(id => !ids.includes(id)));
+                      }}
                       className="size-4 shrink-0 accent-black"
                     />
                     <span className="flex-1">Got it<span className="sr-only">: {item.name}</span></span>
-                    <span className="text-slate-600">{item.quantity} · {item.meal}</span>
+                    <span className="text-right text-slate-600">{item.quantity} · {item.meals}</span>
                   </label>
                 }
               />

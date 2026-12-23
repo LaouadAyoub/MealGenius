@@ -18,7 +18,15 @@ MealGenius combined this backend with a separately developed frontend and custom
 
 ![MealGenius landing page and product interface](docs/images/mealgenius-preview.png)
 
-The [frontend setup instructions](frontend/README.md) show how to open the local, account-free demo. It includes a sample dashboard, recipes, and a grocery checklist. The screenshot shows the original product. Account access and generation require a running backend and compatible API configuration.
+The [frontend setup instructions](frontend/README.md) show how to open the local, account-free demo. Visitors can preview the taste questionnaire or jump straight to a preset dashboard, recipes, and grocery checklist for a fictional profile. Account access and generation require a running backend and compatible API configuration.
+
+**Backend flow behind the product preview**
+
+1. **ASP.NET Core API** validates questionnaire answers and saves a generation task in PostgreSQL.
+2. **RabbitMQ and the hosted worker** move the slow work into the background. The worker uses OpenAI to produce the dashboard, meals, and grocery content.
+3. **PostgreSQL and Azure Blob Storage** hold the results and images. The frontend polls the API for status and fetches the finished plan.
+
+The [architecture notes](docs/architecture.md) cover the generation checkpoints and failure handling.
 
 ## Architecture
 

@@ -33,13 +33,14 @@ function GroceryThumbnail({ image, showPlaceholder }: { image?: string; showPlac
 }
 
 export default function GroceryCard({
-  name, nutrients, description, image, action,
+  name, nutrients, description, image, action, expandedDetails,
 }: {
   name: string;
   nutrients: string[];
   description: string;
   image?: string;
   action?: ReactNode;
+  expandedDetails?: ReactNode;
 }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-black bg-[#FAF4F1] text-[#1D283B]">
@@ -57,6 +58,11 @@ export default function GroceryCard({
           <span className="mt-1 block text-sm leading-5 group-data-[expanded=false]:line-clamp-2">
             {description}
           </span>
+          {expandedDetails && (
+            <span className="mt-2 block text-sm font-medium group-data-[expanded=false]:hidden">
+              {expandedDetails}
+            </span>
+          )}
         </div>
       </ExpandableCard>
       {action && <div className="border-t border-black/10 px-4 py-2">{action}</div>}
