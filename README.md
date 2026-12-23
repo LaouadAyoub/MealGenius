@@ -4,7 +4,7 @@ MealGenius is a personalized meal-planning product built around an ASP.NET Core 
 
 **ASP.NET Core · PostgreSQL · RabbitMQ · OpenAI · Azure Blob Storage · Stripe**
 
-Originally built and deployed in 2023–2024. The frontend is hosted on Vercel; the backend is currently offline. This repository presents the backend, its architecture and subsequent maintenance.
+Originally built and deployed in 2023–2024. This repository contains the ASP.NET Core backend and the original [Next.js frontend](frontend/README.md). The backend is currently offline.
 
 ## Context and my contribution
 
@@ -18,9 +18,7 @@ MealGenius combined this backend with a separately developed frontend and custom
 
 ![MealGenius landing page and product interface](docs/images/mealgenius-preview.png)
 
-[View the frontend on Vercel](https://mealgenious-48gx4ril3-laouadayoubs-projects.vercel.app/)
-
-The frontend remains hosted as a product preview. The backend is currently offline, so backend-dependent features such as account access and meal generation are unavailable. Access to the Vercel deployment may require authentication.
+The frontend can be run locally using the [frontend setup instructions](frontend/README.md). The screenshot shows the original product. Account access and generation require a running backend and compatible API configuration.
 
 ## Architecture
 
@@ -129,7 +127,7 @@ Cookie authentication is HttpOnly, host-only and SameSite=Lax. Browser mutations
 
 ## Running locally
 
-Prerequisites: .NET 8 SDK/runtime and Docker with a running engine, or separately configured PostgreSQL and RabbitMQ. Full generation requires OpenAI, Blob Storage, Mailgun and Stripe configuration. This repository contains the backend; the separate frontend source is not included.
+For the backend, use the .NET 8 SDK/runtime and Docker with a running engine, or separately configured PostgreSQL and RabbitMQ. Full generation requires OpenAI, Blob Storage, Mailgun and Stripe configuration. The [frontend](frontend/README.md) has its own Node.js build and development commands.
 
 ```powershell
 Copy-Item .env.example .env
@@ -164,6 +162,7 @@ The latest local run passed all 21 tests, including the PostgreSQL integration t
 | Path | Responsibility |
 | --- | --- |
 | `Controllers/` | Account, questionnaire, payment, progress and result APIs |
+| `frontend/` | Original Next.js frontend and local development instructions |
 | `Services/Dashboard/` | Dashboard, meal, grocery and image generation stages |
 | `Services/RabbitMQ/` | Publication, topology and hosted consumption |
 | `Services/Auth/` | Tokens, account lookup and access-token hashing |
@@ -184,4 +183,6 @@ With what I know today, I would add a transactional outbox, stronger schemas for
 
 ## Current status
 
-MealGenius is preserved as a portfolio project. The frontend remains hosted on Vercel, while the backend is currently offline. The backend builds and publishes, with all 21 tests passing in the recorded local run. Running the complete product requires external-service configuration and a compatible frontend. Known limitations include historical nullable warnings, incomplete validation of generated content and the delivery/recovery tradeoffs described above.
+MealGenius is preserved as a portfolio project. The backend is currently offline, and the original frontend is included for local development. The backend builds and publishes, with all 21 tests passing in the recorded local run. Known limitations include historical nullable warnings, incomplete validation of generated content and the delivery/recovery tradeoffs described above.
+
+For ongoing work, see the [product brief](docs/product-brief.md), [delivery roadmap](docs/roadmap.md), and [engineering guide](docs/engineering.md).
