@@ -1,8 +1,36 @@
+"use client";
+
 import Image from "next/image";
 import ExpandableCard from "~/components/ui/expandable-card";
 import { Icons } from "~/components/ui/icons";
 import { cn, getNutrientColor } from "~/lib/utils";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+
+function GroceryThumbnail({ image, showPlaceholder }: { image?: string; showPlaceholder: boolean }) {
+  const [failed, setFailed] = useState(false);
+
+  if (image && !failed) {
+    return (
+      <Image
+        src={image}
+        alt=""
+        width={64}
+        height={64}
+        unoptimized={image.startsWith("/images/demo/groceries/")}
+        className="size-16 shrink-0 rounded-md object-cover"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  if (!showPlaceholder) return null;
+
+  return (
+    <span aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-md bg-[#FAE2D8]">
+      <Icons.groceryList className="size-7" />
+    </span>
+  );
+}
 
 export default function GroceryCard({
   name, nutrients, description, image, action,
@@ -16,13 +44,7 @@ export default function GroceryCard({
   return (
     <article className="overflow-hidden rounded-2xl border border-black bg-[#FAF4F1] text-[#1D283B]">
       <ExpandableCard>
-        {image ? (
-          <Image src={image} alt="" width={64} height={64} className="size-16 shrink-0 rounded-md object-cover" />
-        ) : action ? (
-          <span aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-md bg-[#FAE2D8]">
-            <Icons.groceryList className="size-7" />
-          </span>
-        ) : null}
+        <GroceryThumbnail key={image} image={image} showPlaceholder={Boolean(action)} />
         <div className="min-w-0 flex-1">
           <span className="block text-lg font-bold leading-6">{name}</span>
           <span className="mt-1 flex flex-wrap gap-1">

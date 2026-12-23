@@ -5,6 +5,7 @@ import GroceryCard from "~/components/dashboard/grocery-card";
 import { ScrollArea, ScrollBar } from "~/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { sampleMeals } from "../sample-plan";
+import { getDemoIngredientPhoto } from "./ingredient-photos";
 
 const categories = ["Dairy", "Vegetables", "Fruits", "Protein", "Pantry"] as const;
 type Category = (typeof categories)[number];
@@ -86,6 +87,7 @@ export default function GroceryChecklist() {
               <GroceryCard
                 key={item.id}
                 name={item.name.charAt(0).toUpperCase() + item.name.slice(1)}
+                image={getDemoIngredientPhoto(item.name)}
                 nutrients={item.details?.nutrients ?? []}
                 description={item.details?.description ?? item.preparation ?? `Used in the sample ${item.meal.toLowerCase()} recipe.`}
                 action={
