@@ -14,11 +14,13 @@ The original architecture and generation stages remain recognizable. Later maint
 
 ## Product preview
 
+[**Try the live MealGenius demo**](https://meal-genius-two.vercel.app/) · No account required.
+
 MealGenius combined this backend with a separately developed frontend and custom UI/UX design. The screenshot below shows the landing page and examples of the meal-planning and grocery-list interface.
 
 ![MealGenius landing page and product interface](docs/images/mealgenius-preview.png)
 
-The [frontend setup instructions](frontend/README.md) show how to open the local, account-free demo. Visitors can preview the taste questionnaire or jump straight to a preset dashboard, recipes, and grocery checklist for a fictional profile. Account access and generation require a running backend and compatible API configuration.
+The Next.js demo is hosted on Vercel. Visitors can preview the taste questionnaire or jump straight to a preset dashboard, recipes, and grocery checklist for a fictional profile. The .NET backend is offline. See the [frontend setup instructions](frontend/README.md) to run the demo locally.
 
 **Backend flow behind the product preview**
 
