@@ -184,3 +184,5 @@ With what I know today, I would add a transactional outbox, stronger schemas for
 ## Current status
 
 MealGenius is preserved as a portfolio project. The backend is currently offline, and the original frontend is included for local development. The backend builds and publishes, with all 21 tests passing in the recorded local run. Known limitations include historical nullable warnings, incomplete validation of generated content and the delivery/recovery tradeoffs described above.
+
+For ongoing work, see the [product brief](docs/product-brief.md), [delivery roadmap](docs/roadmap.md), and [engineering guide](docs/engineering.md).
