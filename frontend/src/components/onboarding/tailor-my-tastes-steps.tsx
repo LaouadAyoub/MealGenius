@@ -47,6 +47,29 @@ import Image from 'next/image';
 
 
 
+const PreferenceCardPhoto = ({ src, alt }: { src: string; alt: string }) => {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="relative aspect-[4/3] w-full bg-[#FAE2D8]">
+      {failed ? (
+        <div className="flex h-full items-center justify-center p-3 text-center text-sm text-gray-700">
+          {alt}
+        </div>
+      ) : (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          unoptimized
+          className="object-cover"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </div>
+  );
+};
+
 export const SnackPreferences = ({
   onValid,
 }: {
@@ -69,52 +92,52 @@ export const SnackPreferences = ({
   const snackOptions = [
     {
       name: "Energy Bites",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-QHbe9QG88dSBD9uuVGuFhuEG.png",
+      image: "/images/snacks/energy-bites.webp",
       alt: "Oatmeal energy balls with peanut butter, honey, and dark chocolate chips"
     },
     {
       name: "Smoothies & Shakes",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-AbRCQpPSrIldSHvxiy5ezzAc.png",
+      image: "/images/snacks/smoothies-and-shakes.webp",
       alt: "Banana-spinach smoothie with almond milk and honey"
     },
     {
       name: "Yogurt Parfaits & Dips",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-9hq4e1gbhOLjYct3c4sSEO9I.png",
+      image: "/images/snacks/yogurt-parfaits-and-dips.webp",
       alt: "Greek yogurt topped with granola, fresh berries, and honey"
     },
     {
       name: "Fresh Fruit & Nut Butter",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-sgBEi092mw95p1mLTKf5yrYn.png",
+      image: "/images/snacks/fresh-fruit-and-nut-butter.webp",
       alt: "Apple slices with almond butter and cinnamon"
     },
     {
       name: "Trail Mixes & Roasted Nuts",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-TzlExbItWxzDJEJoaDlOAap6.png",
+      image: "/images/snacks/trail-mixes-and-roasted-nuts.webp",
       alt: "Homemade trail mix with roasted nuts, dried cranberries, and dark chocolate"
     },
     {
       name: "Healthy Baked Treats",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-CBFUd1VJ4pCIUz1gnBVjjYMC.png",
+      image: "/images/snacks/healthy-baked-treats.webp",
       alt: "Banana oatmeal muffins made with whole wheat flour"
     },
     {
       name: "Veggie Dips & Spreads",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-DLN1Z7G9hT54NfYjQJESfULx.png",
+      image: "/images/snacks/veggie-dips-and-spreads.webp",
       alt: "Hummus served with fresh vegetables and crackers"
     },
     {
       name: "Frozen Yogurt Treats",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-0N2vzKkVU8ATKdxQShulhrvT.png",
+      image: "/images/snacks/frozen-yogurt-treats.webp",
       alt: "Frozen yogurt bark with berries and granola"
     },
     {
       name: "No-Bake Desserts",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-XeD6yGwkzlOoKtCjhz1QPItB.png",
+      image: "/images/snacks/no-bake-desserts.webp",
       alt: "No-bake cheesecake cups with graham cracker crust"
     },
     {
       name: "Popcorn Creations",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-qkc7gzrGi1v0akcQhSPrU93C.png",
+      image: "/images/snacks/popcorn-creations.webp",
       alt: "Air-popped popcorn with dark chocolate and sea salt"
     }
   ];
@@ -161,18 +184,7 @@ export const SnackPreferences = ({
                 "flex flex-col rounded-xl border-black overflow-hidden cursor-pointer hover:shadow-lg transition-all"
               )}
             >
-              <div className="relative w-full aspect-[4/3]">
-                <Image
-                  src={image}
-                  alt={alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw,
-                         (max-width: 1024px) 50vw,
-                         33vw"
-                  className="object-cover"
-                  priority={snackOptions.indexOf({ name, image, alt }) < 6}
-                />
-              </div>
+              <PreferenceCardPhoto key={image} src={image} alt={alt} />
               <div className="flex justify-between items-center p-4">
                 <span className="font-bold">{name}</span>
                 <Checkbox
@@ -239,52 +251,52 @@ export const DinnerPreferences = ({
   const dinnerOptions = [
     {
       name: "Pasta and Noodles",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-cqu33y6Oe9zPWIdqAAfR1T8F.png",
+      image: "/images/dinner/pasta-and-noodles.webp",
       alt: "Spaghetti with marinara sauce, fresh garlic, and torn basil leaves"
     },
     {
       name: "One-Pot Meals",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-g1pcVfGaZqsTqqk1q2mz30mr.png",
+      image: "/images/dinner/one-pot-meals.webp",
       alt: "Colorful chicken and vegetable stir-fry with soy-ginger sauce over rice"
     },
     {
       name: "Rice & Grain Bowls",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-S982Zf1iOGeWdVLDW40f9ZWJ.png",
+      image: "/images/dinner/rice-and-grain-bowls.webp",
       alt: "Nourishing brown rice bowl with roasted vegetables and grilled chicken"
     },
     {
       name: "Soups & Stews",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-PyrqYvo0LNLxhSkG9nWjMtAf.png",
+      image: "/images/dinner/soups-and-stews.webp",
       alt: "Hearty lentil and vegetable soup with fresh parsley and crusty bread"
     },
     {
       name: "Dinner Salads",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-0h3YVJMJWI3sTcH6Ps28T1bi.png",
+      image: "/images/dinner/dinner-salads.webp",
       alt: "Crisp grilled chicken Caesar salad with croutons and Parmesan"
     },
     {
       name: "Tacos & Wraps",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-C1ylwMftqEKSJ9X0El4sYDx8.png",
+      image: "/images/dinner/tacos-and-wraps.webp",
       alt: "Soft corn tacos with seasoned black beans, avocado, and fresh salsa"
     },
     {
       name: "Sheet Pan Dinners",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-lEdDwg1R3jZdFviYS0Msbbq4.png",
+      image: "/images/dinner/sheet-pan-dinners.webp",
       alt: "Sheet pan herb-roasted salmon with sweet potatoes and asparagus"
     },
     {
       name: "Vegetarian & Plant-Based",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-UBxH1aS6eWsGK5tkQv7qzcdM.png",
+      image: "/images/dinner/vegetarian-and-plant-based.webp",
       alt: "Aromatic chickpea curry in coconut milk sauce with jasmine rice"
     },
     {
       name: "Grilled & BBQ",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-AojFEqeVbdWUiFg78NjSFx6C.png",
+      image: "/images/dinner/grilled-and-bbq.webp",
       alt: "Grilled chicken skewers with vegetables and herb-seasoned couscous"
     },
     {
       name: "Comfort Foods",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-bfIJV6IXFebOHPEq8qoCH6jp.png",
+      image: "/images/dinner/comfort-foods.webp",
       alt: "Classic turkey meatloaf with mashed potatoes and green beans"
     }
   ];
@@ -333,18 +345,7 @@ export const DinnerPreferences = ({
                 "flex flex-col rounded-xl border-black overflow-hidden cursor-pointer hover:shadow-lg transition-all"
               )}
             >
-              <div className="relative w-full aspect-[4/3]">
-                <Image
-                  src={image}
-                  alt={alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw,
-                         (max-width: 1024px) 50vw,
-                         33vw"
-                  className="object-cover"
-                  priority={dinnerOptions.indexOf({ name, image, alt }) < 6}
-                />
-              </div>
+              <PreferenceCardPhoto key={image} src={image} alt={alt} />
               <div className="flex justify-between items-center p-4">
                 <span className="font-bold">{name}</span>
                 <Checkbox
@@ -408,8 +409,6 @@ export const LunchPreferences = ({
       lunchPreferences: formData.lunchPreferences ?? [],
     },
   });
-
-  const [unavailableImages, setUnavailableImages] = useState<Set<string>>(new Set());
 
   const lunchOptions = [
     {
@@ -508,22 +507,7 @@ export const LunchPreferences = ({
                 "flex flex-col rounded-xl border-black overflow-hidden cursor-pointer hover:shadow-lg transition-all"
               )}
             >
-              <div className="relative aspect-[4/3] w-full bg-[#FAE2D8]">
-                {unavailableImages.has(image) ? (
-                  <div className="flex h-full items-center justify-center p-3 text-center text-sm text-gray-700">
-                    {alt}
-                  </div>
-                ) : (
-                  <Image
-                    src={image}
-                    alt={alt}
-                    fill
-                    unoptimized
-                    className="object-cover"
-                    onError={() => setUnavailableImages((previous) => new Set(previous).add(image))}
-                  />
-                )}
-              </div>
+              <PreferenceCardPhoto key={image} src={image} alt={alt} />
               <div className="flex justify-between items-center p-4">
                 <span className="font-bold">{name}</span>
                 <Checkbox
@@ -589,52 +573,52 @@ export const BreakfastPreferences = ({
   const breakfastOptions = [
     {
       name: "Healthy Breakfasts",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-n6c0lgUTrc6qF2rqafuDU7On.png",
+      image: "/images/breakfast/healthy-breakfasts.webp",
       alt: "Nutritious and balanced healthy breakfast options"
     },
     {
       name: "Plant-Based/Vegan Breakfast",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-BPdScM2oY6Pz85fOisQQJDCi.png",
+      image: "/images/breakfast/plant-based-breakfast.webp",
       alt: "Avocado toast with cherry tomatoes and chia seeds"
     },
     {
       name: "Protein-Packed Breakfast",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-8E87dEfxENr6MxX20y3J61Ex.png",
+      image: "/images/breakfast/protein-packed-breakfast.webp",
       alt: "Greek yogurt bowl with granola, honey, and berries"
     },
     {
       name: "Sweet Breakfasts",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-f4SnyotYRv8JywVOuM3ljaGv.png",
+      image: "/images/breakfast/sweet-breakfasts.webp",
       alt: "Stack of pancakes with maple syrup and fresh berries"
     },
     {
       name: "Savory Breakfasts",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-3jqQB2aVzltXetsZ1EXoUSxo.png",
+      image: "/images/breakfast/savory-breakfasts.webp",
       alt: "Breakfast burrito with eggs, cheese, beans, and salsa"
     },
     {
       name: "Quick and On-the-Go",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-fXeNfcvrImBV1QQvItLR8Y2Z.png",
+      image: "/images/breakfast/quick-breakfast.webp",
       alt: "Banana, hard-boiled egg, and almonds"
     },
     {
       name: "Smoothie Bowls",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-qr9ISxwqLPvwoDWkK3BH6NA5.png",
+      image: "/images/breakfast/smoothie-bowls.webp",
       alt: "Acai smoothie bowl with granola and fruits"
     },
     {
       name: "Continental Breakfast",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-HK4bj5G4YkOKC1QAzQMhJ3XJ.png",
+      image: "/images/breakfast/continental-breakfast.webp",
       alt: "Croissant with butter and jam, fresh fruit, and coffee"
     },
     {
       name: "Baked Breakfasts",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-rjo009TNPGphjZhxbqa3QE9A.png",
-      alt: "Baked Egg Muffins:"
+      image: "/images/breakfast/baked-breakfasts.webp",
+      alt: "Baked egg muffins with spinach and diced peppers"
     },
     {
       name: "Classic American Breakfast",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-breakfasts/img-mneGsqKl9hwcN4J97mArhH3u.png",
+      image: "/images/breakfast/classic-american-breakfast.webp",
       alt: "Scrambled eggs, crispy bacon, toast, and hash browns"
     },
   ];
@@ -683,18 +667,7 @@ export const BreakfastPreferences = ({
                 "flex flex-col rounded-xl border-black overflow-hidden cursor-pointer hover:shadow-lg transition-all"
               )}
             >
-              <div className="relative w-full aspect-[4/3]">
-              <Image
-                  src={image}
-                  alt={alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw,
-                         (max-width: 1024px) 50vw,
-                         33vw"
-                  className="object-cover"
-                  priority={breakfastOptions.indexOf({ name, image, alt }) < 6}
-                />
-              </div>
+              <PreferenceCardPhoto key={image} src={image} alt={alt} />
               <div className="flex justify-between items-center p-4">
                 <span className="font-bold">{name}</span>
                 <Checkbox
