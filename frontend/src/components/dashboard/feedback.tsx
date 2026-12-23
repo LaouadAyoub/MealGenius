@@ -19,11 +19,8 @@ import {
 import { useToast } from "~/components/ui/use-toast";
 import { cn } from "~/lib/utils";
 import { Textarea } from "../ui/textarea";
-import { Sarabun } from "next/font/google";
 import clsx from "clsx";
 import { useRouter } from "next/navigation";
-
-const sarabun = Sarabun({ weight: ["800"], subsets: ["latin"] });
 
 const feedbackSchema = z.object({
   rating: number().min(1, 'Rating is required').max(5, 'Rating must be less than or equal to 5'),
