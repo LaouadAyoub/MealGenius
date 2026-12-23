@@ -2,7 +2,7 @@
 
 This is the original React and Next.js frontend for MealGenius. It contains the landing page, nutrition questionnaire, account screens, meal dashboard, recipe pages and grocery list. The ASP.NET Core backend lives at the repository root and builds separately.
 
-[Try the live frontend demo on Vercel](https://meal-genius-two.vercel.app/). It runs with bundled sample data and requires no account.
+[Try the live frontend demo on Vercel](https://mealgenius-ayoub.vercel.app/). It runs with bundled sample data and requires no account.
 
 The snapshot comes from the original frontend at `6e612e7`. The import removes legacy tracking, deployment configuration and live payment values. Checkout is inactive by default.
 

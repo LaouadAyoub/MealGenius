@@ -14,7 +14,7 @@ The original architecture and generation stages remain recognizable. Later maint
 
 ## Product preview
 
-[**Try the live MealGenius demo**](https://meal-genius-two.vercel.app/) · No account required.
+[**Try the live MealGenius demo**](https://mealgenius-ayoub.vercel.app/) · No account required.
 
 MealGenius combined this backend with a separately developed frontend and custom UI/UX design. The screenshot below shows the landing page and examples of the meal-planning and grocery-list interface.
 
