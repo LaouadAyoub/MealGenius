@@ -1,4 +1,3 @@
-import { useRouter } from "next/navigation";
 import React, { createContext, useContext, useState } from "react";
 import { FormData } from "~/lib/validation/multistep-schemas";
 import { discoveringYouSteps } from "./discovering-you-steps";
@@ -18,6 +17,7 @@ interface OnboardingContextProps {
   formData: FormData;
   setFormData: React.Dispatch<React.SetStateAction<FormData>>;
   handleNextStep: (newData: Partial<FormData>) => void;
+  resetQuestionnaire: () => void;
 }
 
 export const OnboardingContext = createContext<
@@ -31,11 +31,14 @@ export const OnboardingProvider = ({
 }) => {
   const [currentStep, setCurrentStep] = useState<CurrentStep>(1);
   const [formData, setFormData] = useState<FormData>({} as FormData);
-  const router = useRouter();
   const handleNextStep = (newData: Partial<FormData>) => {
     setFormData({ ...formData, ...newData });
 
     setCurrentStep((currentStep + 1) as CurrentStep);
+  };
+  const resetQuestionnaire = () => {
+    setCurrentStep(1);
+    setFormData({} as FormData);
   };
   return (
     <OnboardingContext.Provider
@@ -45,6 +48,7 @@ export const OnboardingProvider = ({
         formData,
         setFormData,
         handleNextStep,
+        resetQuestionnaire,
       }}
     >
       {children}

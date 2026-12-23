@@ -16,11 +16,12 @@ pnpm dev
 
 Open `http://localhost:3000`. To check a production build locally, use `pnpm build` and `pnpm start`.
 
+Choose **Try the demo** on the landing page or open `http://localhost:3000/demo`. **Explore the questionnaire** previews six taste questions and leads to the same preset plan. The dashboard, Nutrition Guides, recipes, and grocery list use fictional sample data and bundled assets, so they run with the backend offline. Browse grocery categories, expand ingredient cards for per-meal quantities, and check off items. Checkmarks are stored in the browser.
+
 `NEXT_PUBLIC_API_URL` points to the ASP.NET Core API and defaults to `http://localhost:5139` in the example. Stripe settings are optional and should remain blank for portfolio development. Use only a test Stripe configuration for local payment work.
 
 ## Known gaps
 
-- The landing page can be previewed with the backend offline. The original account, dashboard and generation flows still depend on API compatibility work. Some calls target legacy routes, including demo login and token validation.
+- The original account, dashboard and generation flows still depend on API compatibility work. Account token validation still references a legacy route.
 - The breakfast, lunch, dinner, and snack cards use local WebP images. A card shows its food description if the image fails to load.
-- An account-free dashboard using sample data is tracked in [#5](https://github.com/LaouadAyoub/MealGenius/issues/5).
 - This snapshot stays on Next.js 14 for the local import. Move to a supported release and review dependencies before publishing a hosted frontend.

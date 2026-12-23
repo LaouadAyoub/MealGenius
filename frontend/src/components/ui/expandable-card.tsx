@@ -8,13 +8,15 @@ const ExpandableCard = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <button
+      type="button"
+      aria-expanded={isExpanded}
       data-expanded={isExpanded}
       className={cn(
-        "group relative flex overflow-hidden rounded-2xl border border-black bg-[#FF6A17]/5 p-4 text-start text-[#1D283B]",
+        "group relative flex w-full items-start gap-3 p-4 pr-10 text-start focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2",
       )}
       onClick={() => setIsExpanded((prev) => !prev)}
     >
-      <Icons.chevronDown className="absolute right-3 top-3 size-6 transition-transform  group-data-[expanded=true]:rotate-180" />
+      <Icons.chevronDown aria-hidden="true" className="absolute right-3 top-3 size-6 transition-transform group-data-[expanded=true]:rotate-180" />
       {children}
     </button>
   );
