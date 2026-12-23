@@ -21,6 +21,6 @@ Open `http://localhost:3000`. To check a production build locally, use `pnpm bui
 ## Known gaps
 
 - The landing page can be previewed with the backend offline. The original account, dashboard and generation flows still depend on API compatibility work. Some calls target legacy routes, including demo login and token validation.
-- Some questionnaire images still point to retired Blob Storage. Replacing the lunch images is tracked in [#4](https://github.com/LaouadAyoub/MealGenius/issues/4).
+- The lunch cards use local images. Some other questionnaire steps still reference retired Blob Storage.
 - An account-free dashboard using sample data is tracked in [#5](https://github.com/LaouadAyoub/MealGenius/issues/5).
 - This snapshot stays on Next.js 14 for the local import. Move to a supported release and review dependencies before publishing a hosted frontend.

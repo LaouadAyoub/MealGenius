@@ -409,55 +409,57 @@ export const LunchPreferences = ({
     },
   });
 
+  const [unavailableImages, setUnavailableImages] = useState<Set<string>>(new Set());
+
   const lunchOptions = [
     {
       name: "Classic Sandwiches",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-IqBHslwv9Ku5iaj9GBjXGkDJ.png",
+      image: "/images/lunch/classic-sandwiches.webp",
       alt: "Turkey and avocado sandwich on whole-grain bread with lettuce and tomato"
     },
     {
       name: "Fresh Salads",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-4782lqhjcmRkjFxP9fCjhIjQ.png",
+      image: "/images/lunch/fresh-salads.webp",
       alt: "Grilled chicken Caesar salad with homemade croutons and shaved Parmesan"
     },
     {
       name: "Comforting Soups",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-gMI2P6iC7taQiIFRpRwE15Zg.png",
+      image: "/images/lunch/comforting-soups.webp",
       alt: "Creamy tomato basil soup served with crusty whole grain bread"
     },
     {
       name: "Healthy Wraps",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-yrZFqU5dCbanbEBcHkSpdFnr.png",
+      image: "/images/lunch/healthy-wraps.webp",
       alt: "Spinach tortilla wrap with hummus, grilled Mediterranean vegetables, and crumbled feta cheese"
     },
     {
       name: "Grain & Buddha Bowls",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-q14x7LQiIOVT7IyTRvsUEtoN.png",
+      image: "/images/lunch/grain-buddha-bowls.webp",
       alt: "Colorful Buddha bowl with quinoa, roasted sweet potatoes, crispy chickpeas, and lemon tahini dressing"
     },
     {
       name: "Pasta Dishes",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-cQicg0YmIg0WkCSanfOCpAip.png",
+      image: "/images/lunch/pasta-dishes.webp",
       alt: "Fresh penne pasta with homemade marinara sauce, Italian meatballs, and fresh basil"
     },
     {
       name: "Global Cuisines",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-6gKLt1cHleQAwIGgxwKo1z2F.png",
+      image: "/images/lunch/global-cuisines.webp",
       alt: "Authentic chicken tikka masala served with fragrant basmati rice and garlic naan bread"
     },
     {
       name: "Plant-Based Meals",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-HB7VmQrUj9OeTUK2q1gCp391.png",
+      image: "/images/lunch/plant-based-meals.webp",
       alt: "Hearty lentil and vegetable curry served over steamed brown rice"
     },
     {
       name: "Meal-Prep Friendly",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-WpDEsr5xnSZDDaQ4JgR9F8CQ.png",
+      image: "/images/lunch/meal-prep-friendly.webp",
       alt: "Herb-grilled salmon with roasted broccoli and sweet potato wedges"
     },
     {
       name: "Quick & On-the-Go",
-      image: "https://mealgenius1.blob.core.windows.net/meals-images-lunches/img-xKOXeBylIXj7Cwmc3COpkzU4.png",
+      image: "/images/lunch/quick-on-the-go.webp",
       alt: "Protein-packed bento box with boiled eggs, cheese cubes, whole grain crackers, and fresh seasonal fruit"
     }
   ];
@@ -506,17 +508,21 @@ export const LunchPreferences = ({
                 "flex flex-col rounded-xl border-black overflow-hidden cursor-pointer hover:shadow-lg transition-all"
               )}
             >
-              <div className="relative w-full aspect-[4/3]">
-              <Image
-                  src={image}
-                  alt={alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw,
-                         (max-width: 1024px) 50vw,
-                         33vw"
-                  className="object-cover"
-                  priority={lunchOptions.indexOf({ name, image, alt }) < 6}
-                />
+              <div className="relative aspect-[4/3] w-full bg-[#FAE2D8]">
+                {unavailableImages.has(image) ? (
+                  <div className="flex h-full items-center justify-center p-3 text-center text-sm text-gray-700">
+                    {alt}
+                  </div>
+                ) : (
+                  <Image
+                    src={image}
+                    alt={alt}
+                    fill
+                    unoptimized
+                    className="object-cover"
+                    onError={() => setUnavailableImages((previous) => new Set(previous).add(image))}
+                  />
+                )}
               </div>
               <div className="flex justify-between items-center p-4">
                 <span className="font-bold">{name}</span>
