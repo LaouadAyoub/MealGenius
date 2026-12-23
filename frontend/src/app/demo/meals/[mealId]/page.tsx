@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CookingPot, ShoppingBasket, Utensils } from "lucide-react";
+import { Clock, CookingPot, HeartPulse, Network, ShoppingBasket, Utensils } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "~/components/ui/accordion";
 import { buttonVariants } from "~/components/ui/button";
@@ -17,6 +17,10 @@ export default function DemoRecipe({ params }: { params: { mealId: string } }) {
   const meal = sampleMeals.find(recipe => recipe.id === params.mealId);
   if (!meal) notFound();
 
+  const macronutrients = Object.entries(meal.macros)
+    .map(([label, amount]) => `- **${label}:** ${amount}${label === "Calories" ? " kcal" : ""}`)
+    .join("\n");
+
   const sections = [
     {
       id: "ingredients",
@@ -28,8 +32,16 @@ export default function DemoRecipe({ params }: { params: { mealId: string } }) {
         )
         .join("\n"),
     },
-    { id: "tools", title: "Equipment", Icon: Utensils, markdown: meal.equipment },
-    { id: "instructions", title: "Cooking instructions", Icon: CookingPot, markdown: meal.instructions },
+    { id: "tools", title: "Appliances / Tools Needed", Icon: Utensils, markdown: meal.equipment },
+    { id: "instructions", title: "Cooking Instructions", Icon: CookingPot, markdown: meal.instructions },
+    { id: "benefits", title: "Health Benefits", Icon: HeartPulse, markdown: meal.healthBenefits },
+    { id: "timing", title: "Meal Timing Recommendations", Icon: Clock, markdown: meal.timing },
+    {
+      id: "nutrition",
+      title: "Macronutrient and Micronutrient Breakdown",
+      Icon: Network,
+      markdown: `### Macronutrients\n\nIllustrative values per serving.\n\n${macronutrients}\n\n### Micronutrients\n\n${meal.micronutrients}`,
+    },
   ];
 
   return (

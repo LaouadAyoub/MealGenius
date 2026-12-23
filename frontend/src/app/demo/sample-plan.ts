@@ -34,6 +34,9 @@ type SampleMeal = {
   ingredients: RecipeIngredient[];
   equipment: string;
   instructions: string;
+  healthBenefits: string;
+  timing: string;
+  micronutrients: string;
 };
 
 export const sampleMeals: SampleMeal[] = [
@@ -58,6 +61,9 @@ export const sampleMeals: SampleMeal[] = [
 3. **Add the toppings.** Arrange the fruit over the yogurt, scatter the granola, and drizzle the honey just before serving.
 
 **Make ahead:** Refrigerate the yogurt and fruit together. Pack the granola separately and add it when you're ready to eat.`,
+    healthBenefits: "**Greek yogurt** provides protein. **Berries and oat granola** add fiber, and plain yogurt lets you decide how much honey to add.",
+    timing: "**At breakfast:** Assemble the bowl just before eating. For a grab-and-go breakfast, pack the yogurt and berries in a chilled container and carry the granola separately.",
+    micronutrients: "- **Calcium:** Greek yogurt\n- **Vitamin C:** Blueberries and raspberries",
   },
   {
     id: "roasted-sweet-potato-bowl",
@@ -85,6 +91,9 @@ export const sampleMeals: SampleMeal[] = [
 5. **Assemble the bowl.** Start with the spinach and quinoa. Add the sweet potato and chickpeas, then spoon over the dressing.
 
 **Make ahead:** Pack the dressing separately and add it at serving time.`,
+    healthBenefits: "**Chickpeas and quinoa** contribute plant protein and fiber. **Sweet potato and spinach** round out the bowl with vegetables, and **tahini and olive oil** add unsaturated fats.",
+    timing: "**At lunch:** Serve warm after roasting, or pack it as a cold lunch. Keep the dressing separate until serving so the spinach stays crisp.",
+    micronutrients: "- **Vitamin A (from beta-carotene):** Sweet potato\n- **Folate:** Chickpeas and spinach\n- **Vitamin C:** Lemon juice",
   },
   {
     id: "salmon-and-asparagus",
@@ -108,5 +117,8 @@ export const sampleMeals: SampleMeal[] = [
 3. **Add the salmon and asparagus.** Turn the potatoes. Lay the fish skin-side down in the free space, give it a light coat of the remaining oil, and sprinkle on the herbs. Arrange the asparagus alongside.
 4. **Roast for another 10–15 minutes.** Check the thickest part of the fish with a thermometer. It should reach 63°C (145°F); the vegetables should be tender.
 5. **Plate and serve.** Lift the fish with a spatula and serve with the asparagus and sweet potato.`,
+    healthBenefits: "**Salmon** provides protein and omega-3 fats. **Asparagus and sweet potato** add vegetables and fiber to the meal.",
+    timing: "**At dinner:** Start the sweet potato about 35 minutes before you plan to eat. Add the salmon and asparagus near the end so everything is ready to serve together.",
+    micronutrients: "- **Vitamin D:** Salmon\n- **Folate:** Asparagus\n- **Vitamin A (from beta-carotene):** Sweet potato",
   },
 ];
