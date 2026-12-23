@@ -2,7 +2,7 @@
 import Image from "next/image";
 import React from "react";
 import { AspectRatio } from "~/components/ui/aspect-ratio";
-import { Sarabun } from "next/font/google";
+import { sarabun } from "~/app/fonts/sarabun";
 import clsx from "clsx";
 import {
   Accordion,
@@ -24,7 +24,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { MEAL_RECIPE_MUTATION_ID } from "~/hooks/dashboard/useMealRecipe";
 
-const sarabun = Sarabun({ weight: ["400", "700", "800"], subsets: ["latin"] });
 
 function toKebabCase(str: string): string {
   return str
