@@ -18,7 +18,7 @@ MealGenius combined this backend with a separately developed frontend and custom
 
 ![MealGenius landing page and product interface](docs/images/mealgenius-preview.png)
 
-The frontend can be run locally using the [frontend setup instructions](frontend/README.md). The screenshot shows the original product. Account access and generation require a running backend and compatible API configuration.
+The [frontend setup instructions](frontend/README.md) show how to open the local, account-free demo. It includes a sample dashboard, recipes, and a grocery checklist. The screenshot shows the original product. Account access and generation require a running backend and compatible API configuration.
 
 ## Architecture
 

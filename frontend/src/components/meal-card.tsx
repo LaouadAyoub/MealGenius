@@ -35,17 +35,19 @@ const MealCard = ({
   backGroundColor,
 }: MealCardProps) => {
   return (
-    <button
+    <div
       className="flex w-full rounded-2xl text-left"
       style={{ backgroundColor: backGroundColor }}
     >
-    <div className="min-w-[114px] min-h-[142px]">
+    <div className="w-[88px] shrink-0 sm:w-[114px]">
       {image ? (
         <AspectRatio ratio={114 / 142}>
           <Image
-            alt="meal"
+            alt=""
             src={image}
             fill
+            sizes="(max-width: 639px) 88px, 114px"
+            unoptimized={image.startsWith("/images/")}
             className="rounded-2xl object-cover"
           />
         </AspectRatio>
@@ -56,14 +58,12 @@ const MealCard = ({
       )}
     </div>
 
-      <div className="w-full space-y-4 px-4 py-3 font-bold">
+      <div className="min-w-0 flex-1 space-y-3 px-3 py-3 font-bold sm:px-4">
         <div className="flex w-full items-center justify-between gap-2">
-          <span className="line-clamp-2 leading-none">{name}</span>
-          <span>
-            <Icons.arrowUpRight className="size-6" />
-          </span>
+          <span className="leading-tight">{name}</span>
+          <Icons.arrowUpRight className="size-5 shrink-0" aria-hidden="true" />
         </div>
-        <div className=" flex gap-2.5">
+        <div className="flex flex-wrap gap-2.5">
           {Object.entries(macronutrients).map(([key, value]) => {
             const transformedKey = transformKey(key);
             return (
@@ -74,7 +74,7 @@ const MealCard = ({
             );
           })}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <div className="flex items-center gap-1">
             <Icons.serving />
             <span className="text-xs">{servingSize}</span>
@@ -89,7 +89,7 @@ const MealCard = ({
           </div>
         </div>
       </div>
-    </button>
+    </div>
   );
 };
 

@@ -19,7 +19,8 @@ const isAuthenticated = async (req: NextRequest) => {
 };
 
 export async function middleware(req: NextRequest) {
-  if (req.nextUrl.pathname === "/") {
+  const { pathname } = req.nextUrl;
+  if (pathname === "/" || pathname === "/demo" || pathname.startsWith("/demo/")) {
     return NextResponse.next();
   }
   // Bypass authentication for images and static resources

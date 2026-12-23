@@ -68,11 +68,6 @@ export const forgotPassword = async (
   return response.data;
 };
 
-export const demoLogin = async (): Promise<LoginPasswordResponse> => {
-  const response = await api.post<LoginPasswordResponse>("api/Auth/DemoLogin");
-  return response.data;
-};
-
 export const register = async (registerRequest: RegisterRequest): Promise<RegisterResponse> => {
   const response = await api.post<RegisterResponse>("api/MainAPI/RegisterUser", registerRequest);
   return response.data;

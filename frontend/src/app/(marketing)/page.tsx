@@ -6,6 +6,8 @@ import { InfiniteMovingCards } from "~/components/ui/infinite-moving-cards";
 import { TestimonialSection } from "~/components/testimonials/testimonial-section";
 import { DashboardPreview } from "~/components/ui/dashboard-preview";
 import { ReasonsSection } from "~/components/ui/reasons-section";
+import DemoButton from "~/components/demo-button";
+import { cn } from "~/lib/utils";
 
 const slider = [
   {
@@ -58,17 +60,14 @@ export default async function Home() {
       <DashboardPreview />
       {/* <TestimonialSection /> */}
       <div className="h-12" />
-      <div className="sticky bottom-0 left-0 w-full bg-white p-3 shadow-lg md:px-10">
+      <div className="sticky bottom-0 left-0 grid w-full grid-cols-1 gap-3 bg-white px-3 pb-4 pt-3 shadow-lg sm:grid-cols-2 md:px-10">
+        <DemoButton />
         <Link
           href="/onboarding/tailor-my-tastes"
-          className={buttonVariants({
-            variant: "default",
-            size: "lg",
-            className: "w-full gap-3 !font-bold",
-          })}
+          className={cn(buttonVariants({ size: "lg" }), "h-14 w-full gap-2 px-4 py-0 text-base")}
         >
-          Get Started
-          <Icons.arrowRight />
+          Explore the questionnaire
+          <Icons.arrowRight aria-hidden="true" />
         </Link>
       </div>
     </main>

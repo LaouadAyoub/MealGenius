@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import axios, { AxiosError } from 'axios';
 // import { forgotPassword } from "~/lib/actions/forgotPassword";
 import { forgotPassword } from "~/services/auth/auth.service";
-import { login, loginEmail, loginPassword, demoLogin } from "~/services/auth/auth.service";
+import { login, loginEmail, loginPassword } from "~/services/auth/auth.service";
 import { ForgotPasswordRequest, ForgotPasswordResponse, LoginEmailRequest, LoginEmailResponse, LoginPasswordRequest, LoginPasswordResponse, LoginRequest, LoginResponse } from "~/services/auth/type";
 
 export const LOGIN_MUTATION_ID = "login";
@@ -37,14 +37,6 @@ export const useLoginPassword = () => {
   });
 };
 
-export const useDemoLogin = () => {
-  return useMutation<LoginPasswordResponse, LoginPasswordResponse, void>({
-    mutationKey: ["demoLogin"],
-    mutationFn: async () => {
-      return await demoLogin();
-    },
-  });
-};
 export const useForgotPassword = () => {
   return useMutation<ForgotPasswordResponse, Error, string>({
     mutationKey: [FORGOT_PASSWORD_MUTATION_ID],
