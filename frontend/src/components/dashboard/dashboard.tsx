@@ -1,14 +1,8 @@
 "use client";
 
 import { FC, useEffect, useState } from "react";
-import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-} from "~/components/ui/popover";
-import { Icons } from "~/components/ui/icons";
 import DailyTargets from "./daily-targets";
-import Guide from "./guide";
+import NutritionGuides from "./nutrition-guides";
 import { useDashboard } from "~/hooks/dashboard/useDashboard";
 import { useVersion } from "~/hooks/dashboard/useVersion";
 import DashboardLoading from "./dashboard-loading";
@@ -76,59 +70,7 @@ const Dashboard: FC = () => {
     <div className="px-5 pb-28">
       <DailyTargets data={data} />
 
-      <div className="mt-6 flex items-center justify-between">
-        <h1 className="font-plus-jakarta text-xl font-bold">Nutrition Guides</h1>
-        <Popover>
-          <PopoverTrigger>
-            <Icons.questionMark className="size-5" />
-          </PopoverTrigger>
-          <PopoverContent align="end" >
-          <div>
-            <p>Your MealGenius guides offer <strong>customized advice</strong> to help you meet your health goals:</p>
-            <ul>
-              <li><strong>Goals</strong>: Strategies for achieving your specific nutritional targets.</li>
-              <li><strong>Hydration</strong>: Guidance on water intake for optimal health.</li>
-              <li><strong>Macronutrition</strong>: Balanced proportions of proteins, fats, and carbs tailored for your energy needs.</li>
-              <li><strong>Micronutrition</strong>: Essential vitamins and minerals to complement your diet.</li>
-            </ul>
-            <p>Each guide is <strong>personalized</strong> to support your individual health journey.</p>
-          </div>
-          </PopoverContent>
-        </Popover>
-      </div>
-
-      <div className="mt-4 flex flex-col gap-3 ">
-        <Guide
-          title="Goals"
-          description="A full detailed guide for you on how to reach your nutrition goals"
-          icon="goals"
-          href="/dashboard/guides/goals"
-        />
-        <Guide
-          title="Hydration"
-          description="Stay fluid with hydration strategies for health"
-          icon="hydration"
-          href="/dashboard/guides/hydration"
-        />
-        <Guide
-          title="Macronutrition targets"
-          description="Find your perfect mix of proteins, fats, and carbs for daily vitality"
-          icon="target"
-          href="/dashboard/guides/macrotargets"
-        />
-        <Guide
-          title="Micronutrition"
-          icon="micronutrients"
-          description="Optimize your well-being with essential vitamins and minerals"
-          href="/dashboard/guides/micronutrition"
-        />
-        <Guide
-          title="Gut Health"
-          description="A detailed guide to improve your gut health"
-          icon="gutHealth"
-          href="/dashboard/guides/guthealth"
-        />
-      </div>
+      <div className="mt-6"><NutritionGuides /></div>
     </div>
   );
 };

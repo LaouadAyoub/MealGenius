@@ -1,10 +1,8 @@
 "use client";
 import { useEffect, useState, type FC } from "react";
-import Image from "next/image";
-import ExpandableCard from "~/components/ui/expandable-card";
+import GroceryCard from "./grocery-card";
 import { ScrollArea, ScrollBar } from "~/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
-import { cn, getNutrientColor } from "~/lib/utils";
 import { useGroceryList } from "~/hooks/dashboard/useGroceryList";
 import { useVersion } from "~/hooks/dashboard/useVersion";
 import GroceryListLoading from "./grocery-list-loading";
@@ -93,44 +91,13 @@ const GroceryList: FC = () => {
             className="mt-0 flex flex-col gap-3"
           >
             {category.GroceryItems.map((item) => (
-              <ExpandableCard key={item.GroceryItemName}>
-                {item.GroceryItem_ImageUrl ? (
-                  <Image
-                    src={item.GroceryItem_ImageUrl}
-                    alt="item"
-                    height={64}
-                    width={64}
-                    className="size-16 rounded-md"
-                  />
-                ) : null}
-                <div className="ml-4 ">
-                  <h2 className="text-lg font-bold leading-6">
-                    {item.GroceryItemName}
-                  </h2>
-                  <span className="mt-3 block text-sm font-bold text-[#1D283B]/50 group-data-[expanded=false]:hidden">
-                    Nutrients
-                  </span>
-                  <ul className="group-data-[expanded=false] mt-2 flex flex-wrap gap-2">
-                    {item.EssentialNutrients.map((nutrient) => (
-                      <li
-                        className={cn(
-                          getNutrientColor(nutrient),
-                          "rounded-full p-1 px-1.5 text-xs font-bold leading-3 text-white ",
-                        )}
-                        key={nutrient}
-                      >
-                        {nutrient}
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="text-sm font-bold text-[#1D283B]/50 group-data-[expanded=false]:hidden">
-                    Benefits
-                  </span>
-                  <p className=" text-sm group-data-[expanded=false]:line-clamp-2">
-                    {item.Benefits}
-                  </p>
-                </div>
-              </ExpandableCard>
+              <GroceryCard
+                key={item.GroceryItemName}
+                name={item.GroceryItemName}
+                image={item.GroceryItem_ImageUrl}
+                nutrients={item.EssentialNutrients}
+                description={item.Benefits}
+              />
             ))}
           </TabsContent>
         ))}

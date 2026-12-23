@@ -1,13 +1,32 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cn } from "~/lib/utils";
+import GroceryCard from "~/components/dashboard/grocery-card";
+import { ScrollArea, ScrollBar } from "~/components/ui/scroll-area";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { sampleMeals } from "../sample-plan";
 
-const aisles = ["Produce", "Protein and dairy", "Pantry"] as const;
+const categories = ["Dairy", "Vegetables", "Fruits", "Protein", "Pantry"] as const;
+type Category = (typeof categories)[number];
+const ingredientDetails: Record<string, { category: Category; nutrients: string[]; description: string }> = {
+  "plain Greek yogurt": { category: "Dairy", nutrients: ["Protein", "Calcium"], description: "Use plain yogurt as the creamy base for the breakfast bowl. Stir it before adding the fruit, and keep the granola separate until serving." },
+  "mixed berries": { category: "Fruits", nutrients: ["Vitamin C", "Fiber"], description: "Blueberries and raspberries bring color and a lightly tart finish to breakfast. Rinse them and pat them dry before adding them to the yogurt." },
+  "sweet potato": { category: "Vegetables", nutrients: ["Vitamin A", "Fiber"], description: "Sweet potato adds sweetness to the quinoa bowl and makes a hearty side for the salmon. Cut it into even pieces so it browns and softens at the same rate." },
+  "baby spinach": { category: "Vegetables", nutrients: ["Iron", "Vitamin K", "Folate"], description: "Baby spinach makes a fresh base for the roasted sweet potato bowl. Keep the leaves dry and add the warm quinoa and dressing just before serving." },
+  lemon: { category: "Fruits", nutrients: ["Vitamin C"], description: "Fresh lemon juice brightens the tahini dressing. Roll the lemon on the counter before cutting it to make it easier to juice." },
+  asparagus: { category: "Vegetables", nutrients: ["Folate", "Vitamin K"], description: "Asparagus roasts alongside the salmon. Trim the woody ends and keep the spears in a single layer so they cook evenly." },
+  "salmon fillet": { category: "Protein", nutrients: ["Protein", "Omega-3"], description: "Use a single fillet for the sheet-pan dinner. Pat it dry and season it with dried herbs before adding it to the tray." },
+  "dry quinoa": { category: "Pantry", nutrients: ["Fiber", "Magnesium"], description: "Quinoa forms the grain base for the lunch bowl. Rinse it before cooking, rest it covered, and fluff with a fork." },
+  chickpeas: { category: "Pantry", nutrients: ["Fiber", "Protein"], description: "Drain and dry the chickpeas before roasting. Give them space on the tray so they crisp up around the edges." },
+  granola: { category: "Pantry", nutrients: ["Fiber"], description: "Granola gives the yogurt bowl its crunch. Add it at the last minute." },
+  Tahini: { category: "Pantry", nutrients: ["Fat"], description: "This sesame paste forms the base of the lunch dressing. Stir it with lemon juice and thin it with water." },
+  "olive oil": { category: "Pantry", nutrients: ["Monounsaturated Fats"], description: "A small amount of oil coats the vegetables and helps them brown in the oven." },
+};
 const groceries = sampleMeals.flatMap(meal => meal.ingredients.map(ingredient => ({
   ...ingredient,
+  meal: meal.course,
   id: `${meal.id}:${ingredient.name}`,
+  details: ingredientDetails[ingredient.name],
 })));
 const knownIds = new Set(groceries.map(item => item.id));
 const storageItemName = "mealgenius-demo-groceries";
@@ -50,31 +69,44 @@ export default function GroceryChecklist() {
           Clear checkmarks
         </button>
       </div>
-      {aisles.map(aisle => (
-        <fieldset key={aisle} className="space-y-2">
-          <legend className="mb-1 font-plus-jakarta text-lg font-bold">{aisle}</legend>
-          {groceries.filter(item => item.aisle === aisle).map(item => {
-            const selected = checked.includes(item.id);
-            return (
-              <label
+      <Tabs defaultValue="Vegetables">
+        <ScrollArea className="mb-3 rounded-md">
+          <TabsList aria-label="Grocery categories" className="w-max justify-start px-1 pb-3 pt-1">
+            {categories.map(category => (
+              <TabsTrigger key={category} value={category} className="h-20 w-[125px] shrink-0 items-start justify-start text-left">
+                {category}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          <ScrollBar orientation="horizontal" />
+        </ScrollArea>
+        {categories.map(category => (
+          <TabsContent key={category} value={category} className="space-y-3">
+            {groceries.filter(item => (item.details?.category ?? "Pantry") === category).map(item => (
+              <GroceryCard
                 key={item.id}
-                className={cn("flex cursor-pointer items-center gap-3 rounded-xl border border-black px-3 py-2.5 text-sm", selected ? "bg-[#FECC56]/30" : "bg-[#FFF6F1]")}
-              >
-                <input
-                  type="checkbox"
-                  checked={selected}
-                  onChange={event => updateChecklist(event.target.checked
-                    ? [...checked, item.id]
-                    : checked.filter(id => id !== item.id))}
-                  className="size-4 shrink-0 accent-black"
-                />
-                <span className={cn("flex-1 font-semibold", selected && "line-through")}>{item.name}</span>
-                <span className="text-slate-600">{item.quantity}</span>
-              </label>
-            );
-          })}
-        </fieldset>
-      ))}
+                name={item.name.charAt(0).toUpperCase() + item.name.slice(1)}
+                nutrients={item.details?.nutrients ?? []}
+                description={item.details?.description ?? item.preparation ?? `Used in the sample ${item.meal.toLowerCase()} recipe.`}
+                action={
+                  <label className="flex cursor-pointer items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={checked.includes(item.id)}
+                      onChange={event => updateChecklist(event.target.checked
+                        ? [...checked, item.id]
+                        : checked.filter(id => id !== item.id))}
+                      className="size-4 shrink-0 accent-black"
+                    />
+                    <span className="flex-1">Got it<span className="sr-only">: {item.name}</span></span>
+                    <span className="text-slate-600">{item.quantity} · {item.meal}</span>
+                  </label>
+                }
+              />
+            ))}
+          </TabsContent>
+        ))}
+      </Tabs>
     </>
   );
 }

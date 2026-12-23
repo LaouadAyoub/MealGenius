@@ -1,0 +1,43 @@
+import Image from "next/image";
+import ExpandableCard from "~/components/ui/expandable-card";
+import { Icons } from "~/components/ui/icons";
+import { cn, getNutrientColor } from "~/lib/utils";
+import type { ReactNode } from "react";
+
+export default function GroceryCard({
+  name, nutrients, description, image, action,
+}: {
+  name: string;
+  nutrients: string[];
+  description: string;
+  image?: string;
+  action?: ReactNode;
+}) {
+  return (
+    <article className="overflow-hidden rounded-2xl border border-black bg-[#FAF4F1] text-[#1D283B]">
+      <ExpandableCard>
+        {image ? (
+          <Image src={image} alt="" width={64} height={64} className="size-16 shrink-0 rounded-md object-cover" />
+        ) : action ? (
+          <span aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-md bg-[#FAE2D8]">
+            <Icons.groceryList className="size-7" />
+          </span>
+        ) : null}
+        <div className="min-w-0 flex-1">
+          <span className="block text-lg font-bold leading-6">{name}</span>
+          <span className="mt-1 flex flex-wrap gap-1">
+            {nutrients.map(nutrient => (
+              <span key={nutrient} className={cn(getNutrientColor(nutrient), "rounded-full px-2 py-0.5 text-xs font-bold text-white")}>
+                {nutrient}
+              </span>
+            ))}
+          </span>
+          <span className="mt-1 block text-sm leading-5 group-data-[expanded=false]:line-clamp-2">
+            {description}
+          </span>
+        </div>
+      </ExpandableCard>
+      {action && <div className="border-t border-black/10 px-4 py-2">{action}</div>}
+    </article>
+  );
+}
